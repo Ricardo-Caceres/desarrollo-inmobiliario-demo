@@ -1,14 +1,17 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 import FloorPlan from '@/components/FloorPlan'
+import JsonLd from '@/components/JsonLd'
 import LeadSection from '@/components/LeadSection'
 import PaymentCalculator from '@/components/PaymentCalculator'
 import { hasLocale, locales, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/get-dictionary'
 import { getContentRepository } from '@/lib/content'
-import { floorLabel } from '@/lib/content/labels'
+import { floorLabel, floorPlanSrc } from '@/lib/content/labels'
 import { formatDelivery, formatNumber, formatPrice, localize, unitType } from '@/lib/content/queries'
+import { unitJsonLd } from '@/lib/jsonld'
 import { buildAlternates, robotsFor } from '@/lib/seo'
 import { findUnit } from '@/lib/units/filter'
 
@@ -67,6 +70,15 @@ export default async function UnitPage({ params }: Props) {
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-16 md:py-24">
+      <JsonLd
+        data={unitJsonLd({
+          dev,
+          unit,
+          type,
+          locale,
+          url: buildAlternates(`/developments/${dev.slug}/units/${unit.id}`, locale).canonical,
+        })}
+      />
       <Link
         href={`/${locale}/developments/${dev.slug}#availability`}
         className="text-sm text-accent underline-offset-4 hover:underline"
@@ -98,6 +110,8 @@ export default async function UnitPage({ params }: Props) {
           <FloorPlan
             locale={locale}
             rooms={type.rooms}
+            src={floorPlanSrc(dev.slug, type.id)}
+            eager
             title={`${d.floorPlan}: ${localize(type.name, locale)}`}
             sqm={d.sqm}
           />
@@ -112,13 +126,15 @@ export default async function UnitPage({ params }: Props) {
         </div>
         <div>
           {available ? (
-            <PaymentCalculator
-              locale={locale}
-              price={unit.price}
-              currency={dev.currency}
-              plans={dev.paymentPlans}
-              dict={{ units: u }}
-            />
+            <Suspense>
+              <PaymentCalculator
+                locale={locale}
+                price={unit.price}
+                currency={dev.currency}
+                plans={dev.paymentPlans}
+                dict={{ units: u }}
+              />
+            </Suspense>
           ) : (
             <p className="border border-line bg-surface p-6 text-muted md:p-8">{u.unavailableNote}</p>
           )}
@@ -126,7 +142,9 @@ export default async function UnitPage({ params }: Props) {
       </div>
 
       <div id="contact" className="mt-16 border-t border-line pt-16 md:mt-24 md:pt-24">
-        <LeadSection locale={locale} development={{ slug: dev.slug, name: dev.name }} unitId={unit.id} dict={dict} />
+        <Suspense>
+          <LeadSection locale={locale} development={{ slug: dev.slug, name: dev.name }} unitId={unit.id} dict={dict} />
+        </Suspense>
       </div>
     </section>
   )

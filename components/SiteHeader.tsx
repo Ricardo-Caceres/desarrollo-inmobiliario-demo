@@ -16,6 +16,9 @@ export default function SiteHeader({ locale, dict }: Props) {
           <Link href={`/${locale}#developments`} className="text-sm text-muted hover:text-white">
             {dict.nav.developments}
           </Link>
+          <Link href={`/${locale}/about-this-demo`} className="hidden text-sm text-muted hover:text-white sm:inline">
+            {dict.nav.aboutDemo}
+          </Link>
           <LangSwitch locale={locale} label={dict.nav.language} />
         </div>
       </div>

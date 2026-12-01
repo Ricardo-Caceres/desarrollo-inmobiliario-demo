@@ -35,3 +35,7 @@ export function floorLabel(floor: number, dict: Pick<Dictionary, 'units'>): stri
 export function unitHref(locale: string, slug: string, unitId: string): string {
   return `/${locale}/developments/${slug}/units/${unitId}`
 }
+
+export function floorPlanSrc(slug: string, typeId: string): string {
+  return `/floor-plans/${slug}/${typeId}.svg`
+}

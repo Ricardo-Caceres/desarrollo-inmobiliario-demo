@@ -14,6 +14,7 @@ const en = {
   nav: {
     home: 'Home',
     developments: 'Developments',
+    aboutDemo: 'About this demo',
     language: 'Language',
   },
   home: {
@@ -111,6 +112,32 @@ const en = {
     whatsapp: 'Message on WhatsApp',
     whatsappHide: 'Hide preview',
     whatsappNote: "Demo: on a real site this button opens WhatsApp with the sales team's number and this message.",
+  },
+  about: {
+    metaTitle: 'About this demo',
+    metaDescription:
+      'Case study: a bilingual website for a real estate developer, with isometric floor plans, live availability, a payment calculator and lead capture. Fictional demo project — designed and built by Ricardo Cáceres.',
+    eyebrow: 'Case study',
+    title: 'A website built to sell pre-construction units',
+    intro:
+      'Orvale is a fictional developer. This demo shows what a modern website for a development in Tulum or Mexico City can do, from the first impression to a qualified lead.',
+    featuresTitle: 'What it includes',
+    features: {
+      plans: { title: 'Isometric floor plans', body: 'Drawn from each unit type’s data, with a numbered legend and square metres per room.' },
+      availability: { title: 'Availability by level', body: 'The building floor by floor, filterable by unit type, with a page for every unit.' },
+      calculator: { title: 'Payment calculator', body: 'Down payment, monthly installments and payment on delivery for each payment plan.' },
+      leads: { title: 'Lead capture', body: 'A validated, spam-protected form and a pre-filled WhatsApp message.' },
+      bilingual: { title: 'Bilingual and search-ready', body: 'English and Spanish with hreflang, sitemap and structured data.' },
+      content: { title: 'Content ready for a CMS', body: 'A typed content model behind a repository, ready to connect to a headless CMS.' },
+    },
+    stackTitle: 'Built with',
+    stack: 'Next.js (App Router), React, TypeScript, Tailwind CSS, zod and Vitest. Pages are generated ahead of time, so they load fast.',
+    explore: 'Explore the demo',
+    repo: 'View the source code',
+    ctaTitle: 'Want a site like this for your development?',
+    ctaBody: 'I design and build websites for real estate developers.',
+    ctaContact: 'Get in touch',
+    ctaBook: 'Book a 15-min call',
   },
   notFound: {
     title: 'Page not found',

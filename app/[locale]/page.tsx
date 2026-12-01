@@ -1,11 +1,14 @@
 import { notFound } from 'next/navigation'
 import DevelopmentCard from '@/components/DevelopmentCard'
 import HeroSkyline from '@/components/illustrations/HeroSkyline'
+import JsonLd from '@/components/JsonLd'
 import SectionHeading from '@/components/SectionHeading'
 import { hasLocale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/get-dictionary'
 import { getContentRepository } from '@/lib/content'
 import { localize } from '@/lib/content/queries'
+import { organizationJsonLd } from '@/lib/jsonld'
+import { buildAlternates } from '@/lib/seo'
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -16,6 +19,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
+      <JsonLd data={organizationJsonLd(developer, locale, buildAlternates('/', locale).canonical)} />
       <section className="relative overflow-hidden border-b border-line">
         <HeroSkyline className="pointer-events-none absolute inset-0 h-full w-full opacity-25 md:opacity-100" />
         <div className="relative mx-auto max-w-6xl px-6 py-28 md:py-44">

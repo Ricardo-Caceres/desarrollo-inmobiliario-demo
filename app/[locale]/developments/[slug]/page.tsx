@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 import PaymentPlanCard from '@/components/PaymentPlanCard'
 import DevelopmentIllustration from '@/components/illustrations/DevelopmentIllustration'
+import JsonLd from '@/components/JsonLd'
 import IllustratedMap from '@/components/illustrations/IllustratedMap'
 import LeadSection from '@/components/LeadSection'
 import SectionHeading from '@/components/SectionHeading'
@@ -21,6 +23,7 @@ import {
   priceRange,
   unitsByType,
 } from '@/lib/content/queries'
+import { developmentJsonLd } from '@/lib/jsonld'
 import { buildAlternates, robotsFor } from '@/lib/seo'
 
 export const dynamicParams = false
@@ -64,8 +67,14 @@ export default async function DevelopmentPage({ params }: Props) {
   ]
   const section = 'mx-auto max-w-6xl px-6 py-16 md:py-24'
 
+  const jsonLd = developmentJsonLd(dev, locale, {
+    url: buildAlternates(`/developments/${dev.slug}`, locale).canonical,
+    cityName: cityLabel(dev.city, dict),
+  })
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       <section className="border-b border-line">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:py-24 lg:grid-cols-2">
           <div>
@@ -121,6 +130,7 @@ export default async function DevelopmentPage({ params }: Props) {
                 key={type.id}
                 locale={locale}
                 unitType={type}
+                slug={dev.slug}
                 currency={dev.currency}
                 fromPrice={minAvailablePrice(byType.get(type.id) ?? [])}
                 dict={dict}
@@ -134,14 +144,17 @@ export default async function DevelopmentPage({ params }: Props) {
         <div className={section}>
           <SectionHeading title={dict.units.title} />
           <div className="mt-10">
-            <UnitSelector
-              locale={locale}
-              slug={dev.slug}
-              currency={dev.currency}
-              types={dev.unitTypes.map((t) => ({ id: t.id, name: localize(t.name, locale) }))}
-              units={dev.units}
-              dict={{ units: dict.units }}
-            />
+            {/* Suspense separa la hidratación de cada isla interactiva en su propia tarea (menos TBT). */}
+            <Suspense>
+              <UnitSelector
+                locale={locale}
+                slug={dev.slug}
+                currency={dev.currency}
+                types={dev.unitTypes.map((t) => ({ id: t.id, name: localize(t.name, locale) }))}
+                units={dev.units}
+                dict={{ units: dict.units }}
+              />
+            </Suspense>
           </div>
         </div>
       </section>
@@ -159,7 +172,9 @@ export default async function DevelopmentPage({ params }: Props) {
 
       <section id="contact" className="border-t border-line">
         <div className={section}>
-          <LeadSection locale={locale} development={{ slug: dev.slug, name: dev.name }} dict={dict} />
+          <Suspense>
+            <LeadSection locale={locale} development={{ slug: dev.slug, name: dev.name }} dict={dict} />
+          </Suspense>
         </div>
       </section>
 

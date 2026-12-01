@@ -2,7 +2,7 @@ import { locales } from '@/i18n/config'
 import { SITE_URL } from './site'
 
 // Rutas (sin prefijo de idioma) que los buscadores pueden indexar. El resto lleva noindex.
-const INDEXABLE_PATHS = ['/']
+export const INDEXABLE_PATHS = ['/', '/about-this-demo']
 
 function normalize(path: string): string {
   const trimmed = path.replace(/\/+$/, '')
@@ -28,4 +28,14 @@ export function isIndexablePath(path: string): boolean {
 
 export function robotsFor(path: string) {
   return isIndexablePath(path) ? { index: true, follow: true } : { index: false, follow: false }
+}
+
+/** Una entrada por ruta indexable e idioma, cada una con sus alternativas hreflang. */
+export function sitemapEntries() {
+  return INDEXABLE_PATHS.flatMap((path) =>
+    locales.map((locale) => {
+      const { canonical, languages } = buildAlternates(path, locale)
+      return { url: canonical, alternates: { languages } }
+    }),
+  )
 }
