@@ -1,11 +1,11 @@
 import type { Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionaries/en'
-import { CAL_URL, PORTFOLIO_URL } from '@/lib/site'
+import { CAL_URL, portfolioContactUrl } from '@/lib/site'
 
 type Props = { locale: Locale; dict: Dictionary['demoBanner'] }
 
 export default function DemoBanner({ locale, dict }: Props) {
-  const contactUrl = `${PORTFOLIO_URL}${locale === 'es' ? '/es' : ''}/contact`
+  const contactUrl = portfolioContactUrl(locale)
   const linkClass = 'underline underline-offset-2 hover:text-black/70'
 
   return (
