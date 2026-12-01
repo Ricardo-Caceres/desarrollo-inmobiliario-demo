@@ -5,6 +5,7 @@ import PaymentPlanCard from '@/components/PaymentPlanCard'
 import DevelopmentIllustration from '@/components/illustrations/DevelopmentIllustration'
 import IllustratedMap from '@/components/illustrations/IllustratedMap'
 import SectionHeading from '@/components/SectionHeading'
+import UnitSelector from '@/components/UnitSelector'
 import UnitTypeCard from '@/components/UnitTypeCard'
 import { hasLocale, locales } from '@/i18n/config'
 import { getDictionary } from '@/i18n/get-dictionary'
@@ -124,6 +125,22 @@ export default async function DevelopmentPage({ params }: Props) {
                 dict={dict}
               />
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="availability" className="border-t border-line">
+        <div className={section}>
+          <SectionHeading title={dict.units.title} />
+          <div className="mt-10">
+            <UnitSelector
+              locale={locale}
+              slug={dev.slug}
+              currency={dev.currency}
+              types={dev.unitTypes.map((t) => ({ id: t.id, name: localize(t.name, locale) }))}
+              units={dev.units}
+              dict={{ units: dict.units }}
+            />
           </div>
         </div>
       </section>

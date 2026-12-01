@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import en from '@/i18n/dictionaries/en'
 import es from '@/i18n/dictionaries/es'
-import { cityLabel, paymentPlanRows, statusLabel } from '@/lib/content/labels'
+import { cityLabel, floorLabel, paymentPlanRows, statusLabel, unitHref } from '@/lib/content/labels'
 import type { PaymentPlan } from '@/lib/content/schema'
 
 const plan: PaymentPlan = {
@@ -37,5 +37,16 @@ describe('paymentPlanRows', () => {
   it('muestra «—» cuando no hay mensualidades', () => {
     const rows = paymentPlanRows({ ...plan, downPaymentPct: 100, installmentsPct: 0, onDeliveryPct: 0, installmentsMonths: 0 }, en)
     expect(rows[1]).toEqual({ label: 'Monthly installments', value: '—' })
+  })
+})
+
+describe('floorLabel y unitHref', () => {
+  it('nombra la planta baja y los niveles', () => {
+    expect(floorLabel(0, es)).toBe('Planta baja')
+    expect(floorLabel(3, en)).toBe('Level 3')
+  })
+
+  it('arma la ruta de la ficha de unidad', () => {
+    expect(unitHref('es', 'lumarel-tulum', 'A-101')).toBe('/es/developments/lumarel-tulum/units/A-101')
   })
 })
