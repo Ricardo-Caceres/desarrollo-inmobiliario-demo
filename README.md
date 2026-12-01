@@ -41,6 +41,12 @@ Idiomas: `en-US` (por defecto) y `es-MX`. Campos marcados con (L) son localizado
 
 Las unidades son entradas propias para que ventas cambie el estatus de cada una desde el CMS. Como el sitio es estático, un cambio en Contentful se publica con un nuevo build (por ejemplo, un webhook de Contentful al deploy hook de Vercel).
 
+## Licencia
+
+Código visible solo para evaluación: **todos los derechos reservados**. Puedes leerlo, pero no se concede licencia para usarlo, modificarlo ni desplegarlo sin permiso por escrito. Ver [`LICENSE`](LICENSE).
+
+*Source code is visible for evaluation only — all rights reserved. See [`LICENSE`](LICENSE).*
+
 ## Enlaces
 
 - Sitio: https://desarrollo-inmobiliario-demo.vercel.app
