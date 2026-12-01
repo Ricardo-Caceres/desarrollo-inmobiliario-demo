@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import FloorPlan from '@/components/FloorPlan'
+import LeadSection from '@/components/LeadSection'
 import PaymentCalculator from '@/components/PaymentCalculator'
 import { hasLocale, locales, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/get-dictionary'
@@ -122,6 +123,10 @@ export default async function UnitPage({ params }: Props) {
             <p className="border border-line bg-surface p-6 text-muted md:p-8">{u.unavailableNote}</p>
           )}
         </div>
+      </div>
+
+      <div id="contact" className="mt-16 border-t border-line pt-16 md:mt-24 md:pt-24">
+        <LeadSection locale={locale} development={{ slug: dev.slug, name: dev.name }} unitId={unit.id} dict={dict} />
       </div>
     </section>
   )

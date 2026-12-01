@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import PaymentPlanCard from '@/components/PaymentPlanCard'
 import DevelopmentIllustration from '@/components/illustrations/DevelopmentIllustration'
 import IllustratedMap from '@/components/illustrations/IllustratedMap'
+import LeadSection from '@/components/LeadSection'
 import SectionHeading from '@/components/SectionHeading'
 import UnitSelector from '@/components/UnitSelector'
 import UnitTypeCard from '@/components/UnitTypeCard'
@@ -153,6 +154,12 @@ export default async function DevelopmentPage({ params }: Props) {
               <PaymentPlanCard key={plan.id} locale={locale} plan={plan} dict={dict} />
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="contact" className="border-t border-line">
+        <div className={section}>
+          <LeadSection locale={locale} development={{ slug: dev.slug, name: dev.name }} dict={dict} />
         </div>
       </section>
 
