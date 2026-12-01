@@ -47,3 +47,21 @@ test('una unidad vendida no muestra calculadora', async ({ page }) => {
   await expect(page.getByText('Esta unidad ya no está disponible.', { exact: false })).toBeVisible()
   await expect(page.getByRole('region', { name: 'Calculadora de pagos' })).toHaveCount(0)
 })
+
+test('el visor 3D se carga solo al pedirlo y vuelve al plano 2D', async ({ page }) => {
+  const threeRequests: string[] = []
+  page.on('request', (r) => {
+    if (r.resourceType() === 'script') threeRequests.push(r.url())
+  })
+  await page.goto('/es/developments/lumarel-tulum/units/A-403')
+  await expect(page.getByRole('img', { name: /^Plano: / })).toBeVisible()
+  const scriptsBefore = threeRequests.length
+
+  await page.getByRole('button', { name: 'Ver en 3D' }).click()
+  await expect(page.locator('canvas')).toBeVisible()
+  await expect(page.getByText('Arrastra para girar', { exact: false })).toBeVisible()
+  expect(threeRequests.length, 'el 3D descarga su propio chunk al pedirlo').toBeGreaterThan(scriptsBefore)
+
+  await page.getByRole('button', { name: 'Ver plano' }).click()
+  await expect(page.getByRole('img', { name: /^Plano: / })).toBeVisible()
+})
