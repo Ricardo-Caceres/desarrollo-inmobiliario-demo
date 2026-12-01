@@ -6,7 +6,7 @@ Demo de sitio web para desarrollos inmobiliarios. **Es un proyecto ficticio de d
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, zod, vitest. i18n propio en/es con rutas `/en` y `/es`. Preparado para Contentful (`CONTENT_SOURCE`, ver `.env.example`).
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, zod, vitest. i18n propio en/es con rutas `/en` y `/es`. Contenido local o desde Contentful (`CONTENT_SOURCE`, ver más abajo).
 
 ## Comandos
 
@@ -15,6 +15,30 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, zod, vitest. i18n
 - `pnpm typecheck` — TypeScript
 - `pnpm test` — vitest
 - `pnpm build` / `pnpm start` — producción
+
+## Contenido y Contentful
+
+El sitio lee el contenido a través de `ContentRepository` (`lib/content/repository.ts`). `CONTENT_SOURCE` elige la fuente:
+
+- `local` (por defecto): datos tipados en `lib/content/local`.
+- `contentful`: Content Delivery API con `CONTENTFUL_SPACE_ID`, `CONTENTFUL_ACCESS_TOKEN` y `CONTENTFUL_ENVIRONMENT` (por defecto `master`). Sin credenciales, el build falla con un mensaje claro.
+
+Las dos fuentes pasan por el mismo `contentSchema` (zod), así que un error de datos en el CMS (traducción faltante, baños que no coinciden con la planta, unidad que apunta a un prototipo inexistente) se detecta en el build, no en producción.
+
+### Modelo en Contentful
+
+Idiomas: `en-US` (por defecto) y `es-MX`. Campos marcados con (L) son localizados.
+
+| Tipo | Campos |
+|---|---|
+| `developer` (una sola entrada) | `name`, `tagline` (L), `about` (L) |
+| `development` | `order` (número), `slug`, `name`, `city` (`tulum`/`cdmx`), `neighborhood` (L), `address` (L), `location` (Location), `status` (`presale`/`construction`/`ready`), `deliveryDate` (`AAAA-MM`), `currency` (`USD`/`MXN`), `tagline` (L), `description` (L), `amenities`, `unitTypes`, `units`, `paymentPlans` (referencias) |
+| `amenity` | `key`, `label` (L) |
+| `unitType` | `key`, `name` (L), `bedrooms`, `bathrooms`, `interiorM2`, `terraceM2`, `rooms` (JSON: `[{ id, kind, label: { en, es }, x, y, w, h }]`, en metros, retícula de 0.5) |
+| `unit` | `code` (p. ej. `A-101`), `unitType` (referencia), `floor`, `view`, `price`, `status` (`available`/`reserved`/`sold`) |
+| `paymentPlan` | `key`, `name` (L), `downPaymentPct`, `installmentsPct`, `onDeliveryPct`, `installmentsMonths`, `discountPct` |
+
+Las unidades son entradas propias para que ventas cambie el estatus de cada una desde el CMS. Como el sitio es estático, un cambio en Contentful se publica con un nuevo build (por ejemplo, un webhook de Contentful al deploy hook de Vercel).
 
 ## Enlaces
 
