@@ -9,7 +9,7 @@ import PaymentCalculator from '@/components/PaymentCalculator'
 import { hasLocale, locales, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/get-dictionary'
 import { getContentRepository } from '@/lib/content'
-import { floorLabel } from '@/lib/content/labels'
+import { floorLabel, floorPlanSrc } from '@/lib/content/labels'
 import { formatDelivery, formatNumber, formatPrice, localize, unitType } from '@/lib/content/queries'
 import { unitJsonLd } from '@/lib/jsonld'
 import { buildAlternates, robotsFor } from '@/lib/seo'
@@ -110,6 +110,8 @@ export default async function UnitPage({ params }: Props) {
           <FloorPlan
             locale={locale}
             rooms={type.rooms}
+            src={floorPlanSrc(dev.slug, type.id)}
+            eager
             title={`${d.floorPlan}: ${localize(type.name, locale)}`}
             sqm={d.sqm}
           />

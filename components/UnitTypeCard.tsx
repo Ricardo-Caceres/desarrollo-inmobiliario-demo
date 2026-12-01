@@ -1,19 +1,22 @@
 import type { Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionaries/en'
 import FloorPlan from '@/components/FloorPlan'
+import { floorPlanSrc } from '@/lib/content/labels'
 import { formatNumber, formatPrice, localize } from '@/lib/content/queries'
 import type { Development, UnitType } from '@/lib/content/schema'
 
 type Props = {
   locale: Locale
   unitType: UnitType
+  /** Slug del desarrollo, para la URL del plano. */
+  slug: string
   currency: Development['currency']
   /** Precio mínimo entre sus unidades disponibles; null si está agotado. */
   fromPrice: number | null
   dict: Pick<Dictionary, 'development'>
 }
 
-export default function UnitTypeCard({ locale, unitType: t, currency, fromPrice, dict }: Props) {
+export default function UnitTypeCard({ locale, unitType: t, slug, currency, fromPrice, dict }: Props) {
   const d = dict.development
   const specs = [
     { label: d.bedrooms, value: formatNumber(t.bedrooms, locale) },
@@ -27,6 +30,7 @@ export default function UnitTypeCard({ locale, unitType: t, currency, fromPrice,
       <FloorPlan
         locale={locale}
         rooms={t.rooms}
+        src={floorPlanSrc(slug, t.id)}
         title={`${d.floorPlan}: ${localize(t.name, locale)}`}
         sqm={d.sqm}
       />

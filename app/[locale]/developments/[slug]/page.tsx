@@ -130,6 +130,7 @@ export default async function DevelopmentPage({ params }: Props) {
                 key={type.id}
                 locale={locale}
                 unitType={type}
+                slug={dev.slug}
                 currency={dev.currency}
                 fromPrice={minAvailablePrice(byType.get(type.id) ?? [])}
                 dict={dict}
