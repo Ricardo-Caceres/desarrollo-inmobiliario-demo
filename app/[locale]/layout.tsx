@@ -35,7 +35,13 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
     title: { default: dict.meta.siteName, template: '%s · Orvale (demo)' },
     description: dict.meta.description,
     alternates: buildAlternates('/', locale),
-    openGraph: { locale: toIntlLocale(locale).replace('-', '_'), siteName: dict.meta.siteName },
+    openGraph: {
+      type: 'website',
+      locale: toIntlLocale(locale).replace('-', '_'),
+      siteName: dict.meta.siteName,
+      description: dict.meta.description,
+    },
+    twitter: { card: 'summary_large_image', description: dict.meta.description },
   }
 }
 
@@ -50,7 +56,7 @@ export default async function RootLayout({ children, params }: Props) {
         <DemoBanner locale={locale} dict={dict.demoBanner} />
         <SiteHeader locale={locale} dict={dict} />
         <main className="flex-1">{children}</main>
-        <SiteFooter dict={dict.footer} />
+        <SiteFooter locale={locale} dict={dict.footer} aboutLabel={dict.nav.aboutDemo} />
       </body>
     </html>
   )

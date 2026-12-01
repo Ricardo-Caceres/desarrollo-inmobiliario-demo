@@ -16,6 +16,7 @@ const es = {
   nav: {
     home: 'Inicio',
     developments: 'Desarrollos',
+    aboutDemo: 'Sobre la demo',
     language: 'Idioma',
   },
   home: {
@@ -113,6 +114,32 @@ const es = {
     whatsapp: 'Escribir por WhatsApp',
     whatsappHide: 'Ocultar vista previa',
     whatsappNote: 'Demo: en un sitio real este botón abre WhatsApp con el número de ventas y este mensaje.',
+  },
+  about: {
+    metaTitle: 'Sobre esta demo',
+    metaDescription:
+      'Caso de estudio: un sitio bilingüe para una desarrolladora inmobiliaria, con planos isométricos, disponibilidad en vivo, calculadora de pagos y captura de leads. Proyecto ficticio de demostración — diseñado y desarrollado por Ricardo Cáceres.',
+    eyebrow: 'Caso de estudio',
+    title: 'Un sitio hecho para vender en preventa',
+    intro:
+      'Orvale es una desarrolladora ficticia. Esta demo muestra lo que puede hacer un sitio moderno para un desarrollo en Tulum o la Ciudad de México, desde la primera impresión hasta un lead calificado.',
+    featuresTitle: 'Qué incluye',
+    features: {
+      plans: { title: 'Planos isométricos', body: 'Se dibujan a partir de los datos de cada prototipo, con leyenda numerada y m² por espacio.' },
+      availability: { title: 'Disponibilidad por nivel', body: 'El edificio piso por piso, filtrable por prototipo, con una ficha para cada unidad.' },
+      calculator: { title: 'Calculadora de pagos', body: 'Enganche, mensualidades y pago contra entrega para cada plan de pagos.' },
+      leads: { title: 'Captura de leads', body: 'Formulario validado y protegido contra spam, y mensaje de WhatsApp prellenado.' },
+      bilingual: { title: 'Bilingüe y listo para buscadores', body: 'Inglés y español con hreflang, sitemap y datos estructurados.' },
+      content: { title: 'Contenido listo para un CMS', body: 'Modelo de contenido tipado detrás de un repositorio, listo para conectar a un CMS headless.' },
+    },
+    stackTitle: 'Hecho con',
+    stack: 'Next.js (App Router), React, TypeScript, Tailwind CSS, zod y Vitest. Las páginas se generan de antemano, por eso cargan rápido.',
+    explore: 'Explorar la demo',
+    repo: 'Ver el código fuente',
+    ctaTitle: '¿Quieres un sitio así para tu desarrollo?',
+    ctaBody: 'Diseño y desarrollo sitios para desarrolladoras inmobiliarias.',
+    ctaContact: 'Contáctame',
+    ctaBook: 'Agenda una llamada de 15 min',
   },
   notFound: {
     title: 'Página no encontrada',

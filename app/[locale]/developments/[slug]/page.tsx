@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import PaymentPlanCard from '@/components/PaymentPlanCard'
 import DevelopmentIllustration from '@/components/illustrations/DevelopmentIllustration'
+import JsonLd from '@/components/JsonLd'
 import IllustratedMap from '@/components/illustrations/IllustratedMap'
 import LeadSection from '@/components/LeadSection'
 import SectionHeading from '@/components/SectionHeading'
@@ -21,6 +22,7 @@ import {
   priceRange,
   unitsByType,
 } from '@/lib/content/queries'
+import { developmentJsonLd } from '@/lib/jsonld'
 import { buildAlternates, robotsFor } from '@/lib/seo'
 
 export const dynamicParams = false
@@ -64,8 +66,14 @@ export default async function DevelopmentPage({ params }: Props) {
   ]
   const section = 'mx-auto max-w-6xl px-6 py-16 md:py-24'
 
+  const jsonLd = developmentJsonLd(dev, locale, {
+    url: buildAlternates(`/developments/${dev.slug}`, locale).canonical,
+    cityName: cityLabel(dev.city, dict),
+  })
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       <section className="border-b border-line">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:py-24 lg:grid-cols-2">
           <div>

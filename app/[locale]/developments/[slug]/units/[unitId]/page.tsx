@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import FloorPlan from '@/components/FloorPlan'
+import JsonLd from '@/components/JsonLd'
 import LeadSection from '@/components/LeadSection'
 import PaymentCalculator from '@/components/PaymentCalculator'
 import { hasLocale, locales, type Locale } from '@/i18n/config'
@@ -9,6 +10,7 @@ import { getDictionary } from '@/i18n/get-dictionary'
 import { getContentRepository } from '@/lib/content'
 import { floorLabel } from '@/lib/content/labels'
 import { formatDelivery, formatNumber, formatPrice, localize, unitType } from '@/lib/content/queries'
+import { unitJsonLd } from '@/lib/jsonld'
 import { buildAlternates, robotsFor } from '@/lib/seo'
 import { findUnit } from '@/lib/units/filter'
 
@@ -67,6 +69,15 @@ export default async function UnitPage({ params }: Props) {
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-16 md:py-24">
+      <JsonLd
+        data={unitJsonLd({
+          dev,
+          unit,
+          type,
+          locale,
+          url: buildAlternates(`/developments/${dev.slug}/units/${unit.id}`, locale).canonical,
+        })}
+      />
       <Link
         href={`/${locale}/developments/${dev.slug}#availability`}
         className="text-sm text-accent underline-offset-4 hover:underline"
