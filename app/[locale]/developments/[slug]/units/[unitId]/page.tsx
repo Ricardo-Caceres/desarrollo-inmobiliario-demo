@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import FloorPlan from '@/components/FloorPlan'
+import FloorPlanViewer from '@/components/FloorPlanViewer'
 import JsonLd from '@/components/JsonLd'
 import LeadSection from '@/components/LeadSection'
 import PaymentCalculator from '@/components/PaymentCalculator'
@@ -107,14 +108,16 @@ export default async function UnitPage({ params }: Props) {
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[3fr_2fr]">
         <div className="flex flex-col gap-10">
-          <FloorPlan
-            locale={locale}
-            rooms={type.rooms}
-            src={floorPlanSrc(dev.slug, type.id)}
-            eager
-            title={`${d.floorPlan}: ${localize(type.name, locale)}`}
-            sqm={d.sqm}
-          />
+          <FloorPlanViewer rooms={type.rooms} dict={{ units: u }}>
+            <FloorPlan
+              locale={locale}
+              rooms={type.rooms}
+              src={floorPlanSrc(dev.slug, type.id)}
+              eager
+              title={`${d.floorPlan}: ${localize(type.name, locale)}`}
+              sqm={d.sqm}
+            />
+          </FloorPlanViewer>
           <dl className="grid grid-cols-2 gap-6 border-t border-line pt-8 sm:grid-cols-4">
             {facts.map((f) => (
               <div key={f.label}>
