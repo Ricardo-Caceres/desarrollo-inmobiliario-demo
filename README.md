@@ -14,6 +14,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, zod, vitest. i18n
 - `pnpm lint` — ESLint
 - `pnpm typecheck` — TypeScript
 - `pnpm test` — vitest
+- `pnpm test:e2e` — Playwright (escritorio 1280 y móvil 375) contra el build: corre `pnpm build` antes. En local usa el Chrome instalado.
 - `pnpm build` / `pnpm start` — producción
 
 ## Contenido y Contentful
