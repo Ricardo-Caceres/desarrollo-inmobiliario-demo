@@ -26,3 +26,12 @@ export function paymentPlanRows(plan: PaymentPlan, dict: Pick<Dictionary, 'devel
     { label: d.discount, value: `${plan.discountPct}%` },
   ]
 }
+
+/** Nivel 0 = «Planta baja» / «Ground floor»; el resto, «Nivel N». */
+export function floorLabel(floor: number, dict: Pick<Dictionary, 'units'>): string {
+  return floor === 0 ? dict.units.groundFloor : `${dict.units.level} ${floor}`
+}
+
+export function unitHref(locale: string, slug: string, unitId: string): string {
+  return `/${locale}/developments/${slug}/units/${unitId}`
+}
