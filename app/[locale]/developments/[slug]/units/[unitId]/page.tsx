@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 import FloorPlan from '@/components/FloorPlan'
 import JsonLd from '@/components/JsonLd'
 import LeadSection from '@/components/LeadSection'
@@ -123,13 +124,15 @@ export default async function UnitPage({ params }: Props) {
         </div>
         <div>
           {available ? (
-            <PaymentCalculator
-              locale={locale}
-              price={unit.price}
-              currency={dev.currency}
-              plans={dev.paymentPlans}
-              dict={{ units: u }}
-            />
+            <Suspense>
+              <PaymentCalculator
+                locale={locale}
+                price={unit.price}
+                currency={dev.currency}
+                plans={dev.paymentPlans}
+                dict={{ units: u }}
+              />
+            </Suspense>
           ) : (
             <p className="border border-line bg-surface p-6 text-muted md:p-8">{u.unavailableNote}</p>
           )}
@@ -137,7 +140,9 @@ export default async function UnitPage({ params }: Props) {
       </div>
 
       <div id="contact" className="mt-16 border-t border-line pt-16 md:mt-24 md:pt-24">
-        <LeadSection locale={locale} development={{ slug: dev.slug, name: dev.name }} unitId={unit.id} dict={dict} />
+        <Suspense>
+          <LeadSection locale={locale} development={{ slug: dev.slug, name: dev.name }} unitId={unit.id} dict={dict} />
+        </Suspense>
       </div>
     </section>
   )

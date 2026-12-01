@@ -14,9 +14,9 @@ const display = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['400', '600'],
   variable: '--font-cormorant',
-  display: 'swap',
+  display: 'optional',
 })
-const sans = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
+const sans = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'optional' })
 
 export const dynamicParams = false
 

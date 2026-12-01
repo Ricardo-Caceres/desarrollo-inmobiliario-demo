@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 import PaymentPlanCard from '@/components/PaymentPlanCard'
 import DevelopmentIllustration from '@/components/illustrations/DevelopmentIllustration'
 import JsonLd from '@/components/JsonLd'
@@ -142,14 +143,17 @@ export default async function DevelopmentPage({ params }: Props) {
         <div className={section}>
           <SectionHeading title={dict.units.title} />
           <div className="mt-10">
-            <UnitSelector
-              locale={locale}
-              slug={dev.slug}
-              currency={dev.currency}
-              types={dev.unitTypes.map((t) => ({ id: t.id, name: localize(t.name, locale) }))}
-              units={dev.units}
-              dict={{ units: dict.units }}
-            />
+            {/* Suspense separa la hidratación de cada isla interactiva en su propia tarea (menos TBT). */}
+            <Suspense>
+              <UnitSelector
+                locale={locale}
+                slug={dev.slug}
+                currency={dev.currency}
+                types={dev.unitTypes.map((t) => ({ id: t.id, name: localize(t.name, locale) }))}
+                units={dev.units}
+                dict={{ units: dict.units }}
+              />
+            </Suspense>
           </div>
         </div>
       </section>
@@ -167,7 +171,9 @@ export default async function DevelopmentPage({ params }: Props) {
 
       <section id="contact" className="border-t border-line">
         <div className={section}>
-          <LeadSection locale={locale} development={{ slug: dev.slug, name: dev.name }} dict={dict} />
+          <Suspense>
+            <LeadSection locale={locale} development={{ slug: dev.slug, name: dev.name }} dict={dict} />
+          </Suspense>
         </div>
       </section>
 

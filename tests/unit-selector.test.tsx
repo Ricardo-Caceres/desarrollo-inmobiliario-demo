@@ -40,12 +40,13 @@ describe('UnitSelector', () => {
     expect(rows()).toHaveLength(lumarel.units.filter((u) => u.typeId === 'penthouse').length)
   })
 
-  it('las celdas que no coinciden salen del orden de tabulación', () => {
-    renderSelector()
+  it('las celdas que no coinciden quedan como cajas vacías, sin enlace ni texto', () => {
+    const { container } = renderSelector()
     const sold = lumarel.units.find((u) => u.status === 'sold')!
-    const cell = screen.getByTitle(new RegExp(`^${sold.id} ·`))
-    expect(cell.getAttribute('tabindex')).toBe('-1')
-    expect(cell.getAttribute('aria-hidden')).toBe('true')
+    expect(screen.queryByTitle(new RegExp(`^${sold.id} ·`))).toBeNull()
+    const box = container.querySelector(`[data-unit="${sold.id}"]`)!
+    expect(box.getAttribute('aria-hidden')).toBe('true')
+    expect(box.textContent).toBe('')
   })
 })
 

@@ -22,7 +22,7 @@ type Props = {
 const cellByStatus: Record<Unit['status'], string> = {
   available: 'border-accent text-accent hover:bg-accent hover:text-black',
   reserved: 'border-dashed border-muted text-muted hover:border-accent',
-  sold: 'border-line text-muted/60 line-through hover:border-muted',
+  sold: 'border-line text-muted line-through hover:border-muted',
 }
 
 const dotByStatus: Record<Unit['status'], string> = {
@@ -76,7 +76,7 @@ export default function UnitSelector({ locale, slug, currency, types, units, dic
         </p>
       </div>
 
-      {/* Edificio: un renglón por nivel; lo que no coincide se atenúa y sale del orden de tabulación. */}
+      {/* Edificio: un renglón por nivel; lo que no coincide queda como caja vacía, fuera del orden de tabulación. */}
       <div className="border border-line bg-surface p-4 md:p-6">
         <ul className="flex flex-col gap-2">
           {unitsByFloor(units).map(({ floor, units: row }) => (
@@ -89,16 +89,19 @@ export default function UnitSelector({ locale, slug, currency, types, units, dic
                   const match = matchIds.has(unit.id)
                   return (
                     <li key={unit.id} className="min-w-0 flex-1">
-                      <Link
-                        href={unitHref(locale, slug, unit.id)}
-                        aria-label={describe(unit)}
-                        title={describe(unit)}
-                        tabIndex={match ? undefined : -1}
-                        aria-hidden={match ? undefined : true}
-                        className={`flex h-10 items-center justify-center border text-[0.65rem] tabular-nums transition md:h-12 md:text-xs ${cellByStatus[unit.status]} ${match ? '' : 'pointer-events-none opacity-15'}`}
-                      >
-                        {unit.id}
-                      </Link>
+                      {match ? (
+                        <Link
+                          href={unitHref(locale, slug, unit.id)}
+                          aria-label={describe(unit)}
+                          title={describe(unit)}
+                          className={`flex h-10 items-center justify-center border text-[0.65rem] tabular-nums transition md:h-12 md:text-xs ${cellByStatus[unit.status]}`}
+                        >
+                          {unit.id}
+                        </Link>
+                      ) : (
+                        // Sin texto: una caja tenue conserva la forma del edificio sin contenido ilegible.
+                        <span data-unit={unit.id} aria-hidden="true" className="block h-10 border border-line/60 md:h-12" />
+                      )}
                     </li>
                   )
                 })}
