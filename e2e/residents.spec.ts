@@ -104,7 +104,8 @@ test('marcar un paquete como recogido baja la insignia de la navegación', async
 test('el directorio muestra contactos y el reglamento se despliega', async ({ page }) => {
   await page.goto('/es/residents/directory')
   await expect(page.getByRole('link', { name: 'Llamar a Emergencias' })).toHaveAttribute('href', 'tel:911')
-  await page.getByText('Mascotas').click()
+  // «Mascotas» también aparece en otros textos; se abre el <summary> de esa sección.
+  await page.locator('summary', { hasText: 'Mascotas' }).click()
   await expect(page.getByText('Hasta dos mascotas por unidad')).toBeVisible()
   await expect(page.getByText('Demo: no disponible').first()).toBeVisible()
 })
