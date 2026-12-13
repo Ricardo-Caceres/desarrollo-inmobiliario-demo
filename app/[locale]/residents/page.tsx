@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import NextBooking from '@/components/residents/NextBooking'
+import RecentNotices from '@/components/residents/RecentNotices'
 import { hasLocale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/get-dictionary'
 import { fill } from '@/lib/i18n/fill'
@@ -35,8 +36,9 @@ export default async function ResidentsHomePage({ params }: Props) {
     <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
       <h1 className="font-display text-4xl md:text-6xl">{fill(r.home.greeting, { name: DEMO_RESIDENT.name.split(' ')[0] })}</h1>
       <p className="mt-3 text-muted">{r.home.intro}</p>
-      <div className="mt-10">
+      <div className="mt-10 grid gap-6 lg:grid-cols-2">
         <NextBooking locale={locale} dict={r} />
+        <RecentNotices locale={locale} dict={r} />
       </div>
       <h2 className="mt-14 font-display text-3xl">{r.home.modulesTitle}</h2>
       <ul className="mt-6 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">

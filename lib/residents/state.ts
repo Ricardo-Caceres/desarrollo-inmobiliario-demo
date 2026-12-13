@@ -1,11 +1,15 @@
-import { type Booking, type PortalState, portalStateSchema } from './schema'
+import { type Booking, type Notice, type PortalState, portalStateSchema } from './schema'
 
 export type PortalAction =
   | { type: 'book'; booking: Booking }
   | { type: 'cancel'; bookingId: string }
+  | { type: 'markNoticeRead'; noticeId: string }
+  | { type: 'markAllNoticesRead'; noticeIds: string[] }
+  | { type: 'publishNotice'; notice: Notice }
+  | { type: 'deleteNotice'; noticeId: string }
   | { type: 'reset'; state: PortalState }
 
-export const emptyState: PortalState = { version: 1, bookings: [] }
+export const emptyState: PortalState = { version: 1, bookings: [], readNoticeIds: [], notices: [] }
 
 export function portalReducer(state: PortalState, action: PortalAction): PortalState {
   switch (action.type) {
@@ -13,6 +17,25 @@ export function portalReducer(state: PortalState, action: PortalAction): PortalS
       return { ...state, bookings: [...state.bookings, action.booking] }
     case 'cancel':
       return { ...state, bookings: state.bookings.filter((b) => b.id !== action.bookingId) }
+    case 'markNoticeRead':
+      if (state.readNoticeIds.includes(action.noticeId)) return state
+      return { ...state, readNoticeIds: [...state.readNoticeIds, action.noticeId] }
+    case 'markAllNoticesRead':
+      return { ...state, readNoticeIds: [...new Set([...state.readNoticeIds, ...action.noticeIds])] }
+    // El autor ya conoce su aviso: nace leído.
+    case 'publishNotice':
+      return {
+        ...state,
+        notices: [...state.notices, action.notice],
+        readNoticeIds: [...state.readNoticeIds, action.notice.id],
+      }
+    // Solo se borran los propios: los de ejemplo no están en el estado.
+    case 'deleteNotice':
+      return {
+        ...state,
+        notices: state.notices.filter((n) => n.id !== action.noticeId),
+        readNoticeIds: state.readNoticeIds.filter((id) => id !== action.noticeId),
+      }
     case 'reset':
       return action.state
   }

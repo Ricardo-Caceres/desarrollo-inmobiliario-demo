@@ -7,6 +7,7 @@ import PortalProvider from '@/components/residents/PortalProvider'
 import es from '@/i18n/dictionaries/es'
 import { addDays, toDateKey } from '@/lib/residents/dates'
 import type { PortalState } from '@/lib/residents/schema'
+import { emptyState } from '@/lib/residents/state'
 import { memoryStorage } from '@/lib/residents/storage'
 
 afterEach(cleanup)
@@ -28,7 +29,7 @@ const fullSpa = (n: number) => ({
   slots: 1,
   createdAt: fixed.toISOString(),
 })
-const stored: PortalState = { version: 1, bookings: [fullSpa(1), fullSpa(2)] }
+const stored: PortalState = { ...emptyState, bookings: [fullSpa(1), fullSpa(2)] }
 
 function setup(initial: unknown = stored) {
   return render(

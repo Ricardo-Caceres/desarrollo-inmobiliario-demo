@@ -12,3 +12,8 @@ export function formatMxn(amount: number, locale: Locale): string {
 export function timeRange(startMinute: number, endMinute: number): string {
   return `${minutesToTime(startMinute)}–${minutesToTime(endMinute)}`
 }
+
+/** Formatea un instante ISO en la zona local. */
+export function formatInstant(iso: string, locale: Locale, options: Intl.DateTimeFormatOptions): string {
+  return new Intl.DateTimeFormat(toIntlLocale(locale), options).format(new Date(iso))
+}

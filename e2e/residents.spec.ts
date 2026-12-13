@@ -27,3 +27,21 @@ test('reservar un área común, verla en Mis reservas, recargar y cancelar', asy
   await mine.getByRole('listitem').filter({ hasText: 'Alberca climatizada' }).getByRole('button', { name: 'Cancelar' }).click()
   await expect(mine.getByText('Alberca climatizada')).toHaveCount(0)
 })
+
+test('publicar un aviso, verlo tras recargar y eliminarlo', async ({ page }) => {
+  await page.goto('/es/residents/notices')
+  await expect(page.getByRole('button', { name: /Corte de agua programado/ })).toBeVisible()
+
+  await page.getByLabel('Título').fill('Se vende bicicleta')
+  await page.getByLabel('Mensaje').fill('Bicicleta de montaña casi nueva, escríbeme.')
+  await page.getByRole('button', { name: 'Publicar aviso' }).click()
+  await expect(page.getByRole('status')).toHaveText('Tu aviso fue publicado.')
+
+  await page.reload()
+  // El nombre del botón empieza por la categoría; aria-expanded lo distingue del botón Eliminar.
+  const card = page.getByRole('button', { name: /Se vende bicicleta/, expanded: false })
+  await expect(card).toBeVisible()
+
+  await page.getByRole('button', { name: 'Eliminar aviso: Se vende bicicleta' }).click()
+  await expect(card).toHaveCount(0)
+})
