@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import PhoneFrame from '@/components/PhoneFrame'
 import SectionHeading from '@/components/SectionHeading'
 import { hasLocale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/get-dictionary'
@@ -55,6 +56,34 @@ export default async function AboutThisDemoPage({ params }: Props) {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="border-t border-line bg-surface">
+        <div className={`${section} grid items-center gap-12 md:grid-cols-2 md:gap-16`}>
+          <div>
+            <p className="text-xs uppercase tracking-[0.25em] text-accent">{a.portal.eyebrow}</p>
+            <h2 className="mt-4 font-display text-4xl leading-tight md:text-5xl">{a.portal.title}</h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted">{a.portal.body}</p>
+            <ul className="mt-8 flex flex-col gap-3 text-sm leading-relaxed">
+              {Object.entries(a.portal.highlights).map(([key, text]) => (
+                <li key={key} className="flex gap-3">
+                  <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent" />
+                  {text}
+                </li>
+              ))}
+            </ul>
+            <Link
+              href={`/${locale}/residents`}
+              className="mt-10 inline-block bg-accent-strong px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-black transition-colors hover:bg-accent"
+            >
+              {a.portal.open}
+            </Link>
+          </div>
+          <figure className="min-w-0">
+            <PhoneFrame src={`/${locale}/residents`} title={a.portal.frameTitle} />
+            <figcaption className="mt-4 text-center text-xs text-muted">{a.portal.frameNote}</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section className="border-t border-line">
