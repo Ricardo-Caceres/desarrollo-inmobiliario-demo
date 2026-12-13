@@ -44,3 +44,20 @@ test('publicar un aviso, verlo tras recargar y eliminarlo', async ({ page }) => 
   await page.getByRole('button', { name: 'Eliminar aviso: Se vende bicicleta' }).click()
   await expect(card).toHaveCount(0)
 })
+
+test('pagar el cargo vencido con tarjeta simulada y ver el recibo', async ({ page }) => {
+  await page.goto('/es/residents/payments')
+  const summary = page.getByRole('region', { name: 'Resumen de cuenta' })
+  await expect(summary.getByText('Saldo por pagar')).toBeVisible()
+
+  await page.getByRole('checkbox', { name: /Cuota de mantenimiento · /, checked: false }).first().check()
+  await page.getByRole('button', { name: 'Pagar seleccionados' }).click()
+  await expect(page.getByText('no se pide número de tarjeta')).toBeVisible()
+  await page.getByRole('button', { name: 'Pagar (simulado)' }).click()
+
+  await expect(page.getByRole('status')).toContainText('Pago registrado (simulado)')
+  await expect(page.getByRole('article')).toContainText('Recibo de pago')
+
+  await page.reload()
+  await expect(page.getByRole('region', { name: 'Historial de pagos' }).getByRole('listitem')).toHaveCount(6)
+})

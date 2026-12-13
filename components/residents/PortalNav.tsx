@@ -17,7 +17,7 @@ export default function PortalNav({ label, items, unreadLabel }: Props) {
     index === 0 ? pathname === item.href : pathname === item.href || pathname.startsWith(`${item.href}/`)
 
   return (
-    <nav aria-label={label} className="border-b border-line">
+    <nav aria-label={label} className="border-b border-line print:hidden">
       <ul className="mx-auto flex max-w-6xl gap-6 overflow-x-auto px-6">
         {items.map((item, index) => {
           const active = isActive(item, index)

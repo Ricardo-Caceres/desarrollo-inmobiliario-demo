@@ -159,6 +159,7 @@ export function seedState(now: Date): PortalState {
     version: 1,
     readNoticeIds: [],
     notices: [],
+    payments: [],
     bookings: [
       // Spa lleno mañana a las 18:00 (capacidad 2).
       make(1, 'spa', NEIGHBORS[0], 2, h(18)),

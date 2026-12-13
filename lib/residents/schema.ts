@@ -76,8 +76,40 @@ export const noticeSchema = z.object({
 })
 export type Notice = z.infer<typeof noticeSchema>
 
-// Las fases siguientes (pagos, servicios) añaden campos aquí; `version` permite migrar.
-// Los campos de avisos llevan default para que un estado guardado por la Fase 11 siga siendo válido.
+export const CHARGE_CONCEPTS = ['maintenance', 'reserveFund', 'extraordinary', 'amenityDeposit', 'lateFee'] as const
+export type ChargeConcept = (typeof CHARGE_CONCEPTS)[number]
+export const PAYMENT_METHODS = ['card', 'spei', 'oxxo'] as const
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number]
+
+/** Importes en centavos de MXN (enteros) para evitar redondeos. */
+export const chargeSchema = z.object({
+  id,
+  /** Periodo de devengo 'YYYY-MM'. */
+  period: z.string().regex(/^\d{4}-\d{2}$/),
+  concept: z.enum(CHARGE_CONCEPTS),
+  description: localizedSchema.optional(),
+  amount: z.number().int().min(1),
+  /** Fecha límite 'YYYY-MM-DD'. */
+  dueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+})
+export type Charge = z.infer<typeof chargeSchema>
+
+export const paymentSchema = z.object({
+  id,
+  chargeIds: z.array(id).min(1),
+  /** Centavos de MXN. */
+  amount: z.number().int().min(1),
+  /** ISO 8601. */
+  paidAt: z.string().min(1),
+  method: z.enum(PAYMENT_METHODS),
+  /** Folio de la operación (ficticio). */
+  reference: id,
+  receiptNumber: id,
+})
+export type Payment = z.infer<typeof paymentSchema>
+
+// Las fases siguientes (servicios) añaden campos aquí; `version` permite migrar.
+// Los campos de avisos y pagos llevan default para que un estado guardado por la Fase 11 siga siendo válido.
 export const portalStateSchema = z.object({
   version: z.literal(1),
   bookings: z.array(bookingSchema),
@@ -85,5 +117,7 @@ export const portalStateSchema = z.object({
   readNoticeIds: z.array(id).default([]),
   /** Solo los avisos publicados por el residente. */
   notices: z.array(noticeSchema).default([]),
+  /** Solo los pagos hechos por el residente; los cargos y pagos de ejemplo no se guardan. */
+  payments: z.array(paymentSchema).default([]),
 })
 export type PortalState = z.infer<typeof portalStateSchema>

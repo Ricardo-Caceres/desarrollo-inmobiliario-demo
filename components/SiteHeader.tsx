@@ -7,7 +7,7 @@ type Props = { locale: Locale; dict: Dictionary }
 
 export default function SiteHeader({ locale, dict }: Props) {
   return (
-    <header className="border-b border-line">
+    <header className="border-b border-line print:hidden">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5">
         <Link href={`/${locale}`} className="font-display text-2xl tracking-wide">
           Orvale
