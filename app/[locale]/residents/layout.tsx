@@ -29,8 +29,10 @@ export default async function ResidentsLayout({ children, params }: Props) {
           <p className="mt-4 max-w-2xl text-xs leading-relaxed text-muted">{r.portal.previewNote}</p>
         </div>
       </section>
-      <PortalNav label={r.nav.label} items={items} />
-      <PortalProvider>{children}</PortalProvider>
+      <PortalProvider>
+        <PortalNav label={r.nav.label} items={items} unreadLabel={r.notices.unreadBadge} />
+        {children}
+      </PortalProvider>
     </>
   )
 }

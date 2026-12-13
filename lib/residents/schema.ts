@@ -53,9 +53,37 @@ export const bookingSchema = z.object({
 })
 export type Booking = z.infer<typeof bookingSchema>
 
-// Las fases siguientes (avisos, pagos, servicios) añaden campos aquí; `version` permite migrar.
+export const NOTICE_CATEGORIES = ['maintenance', 'water', 'security', 'assembly', 'event', 'lostFound', 'general'] as const
+export type NoticeCategory = (typeof NOTICE_CATEGORIES)[number]
+
+export const noticeSchema = z.object({
+  id,
+  /** 'admin' lo publica la administración; 'neighbor', un residente. */
+  source: z.enum(['admin', 'neighbor']),
+  category: z.enum(NOTICE_CATEGORIES),
+  priority: z.enum(['normal', 'urgent']),
+  title: localizedSchema,
+  body: localizedSchema,
+  authorId: id.optional(),
+  /** Etiqueta del autor, p. ej. la unidad ('T-704'). */
+  authorLabel: z.string().trim().min(1).optional(),
+  /** ISO 8601. */
+  publishedAt: z.string().min(1),
+  /** ISO 8601; vigencia de cortes y eventos. */
+  startsAt: z.string().min(1).optional(),
+  endsAt: z.string().min(1).optional(),
+  pinned: z.boolean().optional(),
+})
+export type Notice = z.infer<typeof noticeSchema>
+
+// Las fases siguientes (pagos, servicios) añaden campos aquí; `version` permite migrar.
+// Los campos de avisos llevan default para que un estado guardado por la Fase 11 siga siendo válido.
 export const portalStateSchema = z.object({
   version: z.literal(1),
   bookings: z.array(bookingSchema),
+  /** Avisos de ejemplo ya leídos (los de ejemplo no se guardan, solo su id). */
+  readNoticeIds: z.array(id).default([]),
+  /** Solo los avisos publicados por el residente. */
+  notices: z.array(noticeSchema).default([]),
 })
 export type PortalState = z.infer<typeof portalStateSchema>
