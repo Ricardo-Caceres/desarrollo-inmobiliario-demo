@@ -1,4 +1,4 @@
-import { type Booking, type Notice, type Payment, type PortalState, portalStateSchema } from './schema'
+import { type Booking, type Notice, type Payment, type PortalState, portalStateSchema, type Ticket, type VisitorPass } from './schema'
 
 export type PortalAction =
   | { type: 'book'; booking: Booking }
@@ -8,9 +8,13 @@ export type PortalAction =
   | { type: 'publishNotice'; notice: Notice }
   | { type: 'deleteNotice'; noticeId: string }
   | { type: 'pay'; payment: Payment }
+  | { type: 'saveTicket'; ticket: Ticket }
+  | { type: 'addVisitor'; pass: VisitorPass }
+  | { type: 'revokeVisitor'; passId: string; at: string }
+  | { type: 'pickUpPackage'; packageId: string }
   | { type: 'reset'; state: PortalState }
 
-export const emptyState: PortalState = { version: 1, bookings: [], readNoticeIds: [], notices: [], payments: [] }
+export const emptyState: PortalState = { version: 1, bookings: [], readNoticeIds: [], notices: [], payments: [], tickets: [], visitors: [], pickedUpPackageIds: [] }
 
 export function portalReducer(state: PortalState, action: PortalAction): PortalState {
   switch (action.type) {
@@ -39,6 +43,21 @@ export function portalReducer(state: PortalState, action: PortalAction): PortalS
       }
     case 'pay':
       return { ...state, payments: [...state.payments, action.payment] }
+    // Crea el reporte o reemplaza el existente (incluido uno de ejemplo, que así deja de depender del seed).
+    case 'saveTicket':
+      return state.tickets.some((t) => t.id === action.ticket.id)
+        ? { ...state, tickets: state.tickets.map((t) => (t.id === action.ticket.id ? action.ticket : t)) }
+        : { ...state, tickets: [...state.tickets, action.ticket] }
+    case 'addVisitor':
+      return { ...state, visitors: [...state.visitors, action.pass] }
+    case 'revokeVisitor':
+      return {
+        ...state,
+        visitors: state.visitors.map((v) => (v.id === action.passId && !v.revokedAt ? { ...v, revokedAt: action.at } : v)),
+      }
+    case 'pickUpPackage':
+      if (state.pickedUpPackageIds.includes(action.packageId)) return state
+      return { ...state, pickedUpPackageIds: [...state.pickedUpPackageIds, action.packageId] }
     case 'reset':
       return action.state
   }

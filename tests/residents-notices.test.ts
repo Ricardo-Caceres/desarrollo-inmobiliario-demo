@@ -152,7 +152,7 @@ describe('seedNotices', () => {
 describe('compatibilidad con el estado v1 de la Fase 11', () => {
   it('un estado guardado sin campos de avisos sigue siendo válido', () => {
     const v1 = { version: 1, bookings: seedState(now).bookings }
-    expect(parsePortalState(JSON.parse(JSON.stringify(v1)))).toEqual({ ...v1, readNoticeIds: [], notices: [], payments: [] })
+    expect(parsePortalState(JSON.parse(JSON.stringify(v1)))).toEqual({ ...v1, readNoticeIds: [], notices: [], payments: [], tickets: [], visitors: [], pickedUpPackageIds: [] })
   })
   it('rechaza avisos propios mal formados', () => {
     expect(parsePortalState({ ...emptyState, notices: [{ id: 'x' }] })).toBeNull()

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import AccountCard from '@/components/residents/AccountCard'
 import NextBooking from '@/components/residents/NextBooking'
 import RecentNotices from '@/components/residents/RecentNotices'
+import ServiceCards from '@/components/residents/ServiceCards'
 import { hasLocale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/get-dictionary'
 import { fill } from '@/lib/i18n/fill'
@@ -40,6 +41,9 @@ export default async function ResidentsHomePage({ params }: Props) {
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         <NextBooking locale={locale} dict={r} />
         <AccountCard locale={locale} dict={r} />
+        <div className="lg:col-span-2">
+          <ServiceCards locale={locale} dict={r} />
+        </div>
         <div className="lg:col-span-2">
           <RecentNotices locale={locale} dict={r} />
         </div>
