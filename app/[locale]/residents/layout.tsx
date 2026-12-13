@@ -19,7 +19,7 @@ export default async function ResidentsLayout({ children, params }: Props) {
 
   return (
     <>
-      <section className="border-b border-line bg-surface">
+      <section className="border-b border-line bg-surface print:hidden">
         <div className="mx-auto max-w-6xl px-6 py-8">
           <p className="text-xs uppercase tracking-[0.25em] text-accent">{r.portal.eyebrow}</p>
           <p className="mt-2 font-display text-3xl">{DEMO_RESIDENT.name}</p>
@@ -30,7 +30,7 @@ export default async function ResidentsLayout({ children, params }: Props) {
         </div>
       </section>
       <PortalProvider>
-        <PortalNav label={r.nav.label} items={items} unreadLabel={r.notices.unreadBadge} />
+        <PortalNav label={r.nav.label} items={items} unreadLabel={r.notices.unreadBadge} pendingLabel={r.packages.pendingBadge} />
         {children}
       </PortalProvider>
     </>

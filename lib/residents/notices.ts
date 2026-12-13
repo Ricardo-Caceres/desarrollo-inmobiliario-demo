@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import type { Notice, NoticeCategory, Resident } from './schema'
+import { type FieldErrorCode, fieldErrors } from './validation'
 
 export const NEIGHBOR_CATEGORIES = ['event', 'lostFound', 'general'] as const satisfies readonly NoticeCategory[]
 export type NoticeFilter = { source?: Notice['source']; category?: NoticeCategory }
@@ -34,31 +35,17 @@ const neighborNoticeSchema = z.object({
 export type NeighborNoticeInput = z.infer<typeof neighborNoticeSchema>
 export type NeighborNoticeField = keyof NeighborNoticeInput
 /** Códigos que el cliente traduce. */
-export type NeighborNoticeErrorCode = 'required' | 'tooShort' | 'tooLong' | 'invalid'
+export type NeighborNoticeErrorCode = FieldErrorCode
 export type NeighborNoticeErrors = Partial<Record<NeighborNoticeField, NeighborNoticeErrorCode>>
 export type NeighborNoticeResult =
   | { ok: true; data: NeighborNoticeInput }
   | { ok: false; errors: NeighborNoticeErrors }
 
-const isEmpty = (v: unknown) => v === undefined || v === null || (typeof v === 'string' && v.trim() === '')
-
 /** Valida lo que escribe el vecino; devuelve el primer error por campo. */
 export function validateNeighborNotice(input: Record<string, unknown>): NeighborNoticeResult {
   const parsed = neighborNoticeSchema.safeParse(input)
   if (parsed.success) return { ok: true, data: parsed.data }
-  const errors: NeighborNoticeErrors = {}
-  for (const issue of parsed.error.issues) {
-    const field = issue.path[0] as NeighborNoticeField
-    if (errors[field]) continue
-    errors[field] = isEmpty(input[field])
-      ? 'required'
-      : issue.code === 'too_small'
-        ? 'tooShort'
-        : issue.code === 'too_big'
-          ? 'tooLong'
-          : 'invalid'
-  }
-  return { ok: false, errors }
+  return { ok: false, errors: fieldErrors<NeighborNoticeField>(parsed.error, input) }
 }
 
 /** Aviso de vecino: el residente escribe en un solo idioma, así que se guarda igual en ambos. */

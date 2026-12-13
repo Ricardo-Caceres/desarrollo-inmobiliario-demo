@@ -9,7 +9,7 @@ export default function SiteFooter({ locale, dict, aboutLabel }: Props) {
   const linkClass = 'underline underline-offset-2 hover:text-accent'
 
   return (
-    <footer className="border-t border-line">
+    <footer className="border-t border-line print:hidden">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 text-sm text-muted">
         <p>{dict.disclaimer}</p>
         <p className="flex flex-wrap gap-x-4 gap-y-2">

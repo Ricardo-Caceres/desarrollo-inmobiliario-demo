@@ -32,3 +32,25 @@ export function dateTimeAt(key: string, minute: number): Date {
   date.setMinutes(minute)
   return date
 }
+
+/** Periodo 'YYYY-MM' de una fecha 'YYYY-MM-DD'. */
+export function toPeriod(key: string): string {
+  return key.slice(0, 7)
+}
+
+/** Suma meses a una fecha; si el día no existe en el mes destino, usa el último (31 ene + 1 mes = 28/29 feb). */
+export function addMonths(key: string, months: number): string {
+  const [y, m, d] = key.split('-').map(Number)
+  const lastDay = new Date(y, m - 1 + months + 1, 0).getDate()
+  return toDateKey(new Date(y, m - 1 + months, Math.min(d, lastDay)))
+}
+
+/** Último día ('YYYY-MM-DD') de un periodo 'YYYY-MM'. */
+export function endOfMonth(period: string): string {
+  const [y, m] = period.split('-').map(Number)
+  return toDateKey(new Date(y, m, 0))
+}
+
+export function shiftPeriod(period: string, months: number): string {
+  return toPeriod(addMonths(`${period}-01`, months))
+}

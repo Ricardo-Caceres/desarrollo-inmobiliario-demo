@@ -3,13 +3,10 @@
 import { type FormEvent, useId, useState } from 'react'
 import type { Dictionary } from '@/i18n/dictionaries/en'
 import { buildNeighborNotice, NEIGHBOR_CATEGORIES, type NeighborNoticeErrors, validateNeighborNotice } from '@/lib/residents/notices'
+import { inputClass, labelClass, submitClass } from './formStyles'
 import { usePortal } from './PortalProvider'
 
 type Props = { dict: Dictionary['residents']['notices'] }
-
-const inputClass =
-  'w-full border border-line bg-black px-3 py-2.5 text-sm text-white focus:border-accent focus:outline-none aria-[invalid=true]:border-red-400'
-const labelClass = 'mb-2 block text-xs uppercase tracking-[0.15em] text-muted'
 
 export default function NeighborNoticeForm({ dict }: Props) {
   const f = dict.form
@@ -100,7 +97,7 @@ export default function NeighborNoticeForm({ dict }: Props) {
         <button
           type="submit"
           disabled={!ready}
-          className="bg-accent-strong px-6 py-3 text-sm font-medium text-black transition-colors hover:bg-accent disabled:opacity-60"
+          className={submitClass}
         >
           {f.submit}
         </button>

@@ -24,7 +24,7 @@ test('una ruta inexistente responde 404', async ({ page }) => {
   expect(res?.status()).toBe(404)
 })
 
-for (const path of ['/en', '/es/about-this-demo', '/es/residents', '/en/residents/amenities', '/es/residents/notices', '/es/developments/lumarel-tulum', '/en/developments/obsidia-polanco/units/T-1001']) {
+for (const path of ['/en', '/es/about-this-demo', '/es/residents', '/en/residents/amenities', '/es/residents/notices', '/en/residents/payments', '/es/residents/services', '/en/residents/visitors', '/es/residents/packages', '/en/residents/directory', '/es/developments/lumarel-tulum', '/en/developments/obsidia-polanco/units/T-1001']) {
   test(`sin desbordes horizontales en ${path}`, async ({ page }) => {
     await page.goto(path)
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

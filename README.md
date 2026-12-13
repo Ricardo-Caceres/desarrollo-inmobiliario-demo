@@ -41,6 +41,23 @@ Idiomas: `en-US` (por defecto) y `es-MX`. Campos marcados con (L) son localizado
 
 Las unidades son entradas propias para que ventas cambie el estatus de cada una desde el CMS. Como el sitio es estático, un cambio en Contentful se publica con un nuevo build (por ejemplo, un webhook de Contentful al deploy hook de Vercel).
 
+## Portal de residentes
+
+Portal simulado para propietarios de Obsidia Polanco (residente demo: unidad T-1001). **No hay backend**: todo se guarda en `localStorage` del navegador y los datos de ejemplo se generan relativos a la fecha actual. Cada página tiene un botón para restaurar los datos de ejemplo. Las rutas son `noindex`.
+
+| Ruta | Qué hace |
+|---|---|
+| `/{en,es}/residents` | Inicio: próxima reserva, saldo, avisos recientes y resumen de paquetes, visitas de hoy y reportes abiertos |
+| `/residents/amenities` | Reservas de áreas comunes con reglas de disponibilidad |
+| `/residents/notices` | Avisos de la administración y de vecinos |
+| `/residents/payments` | Estado de cuenta, cuotas y pagos simulados con recibo imprimible |
+| `/residents/services` | Reportes de mantenimiento: la administración responde sola (en proceso a los 2 min, resuelto a los 10); se califican, cierran o reabren |
+| `/residents/visitors` | Pases de visita con código de 6 dígitos y QR real (`qrcode`); compartir o copiar y revocar |
+| `/residents/packages` | Paquetería en recepción y lockers; marcar como recogido |
+| `/residents/directory` | Contactos (teléfonos ficticios), reglamento resumido y documentos simulados |
+
+La lógica vive en `lib/residents` (funciones puras con `now` e `idGen` inyectados) y la interfaz en `components/residents`.
+
 ## Licencia
 
 Código visible solo para evaluación: **todos los derechos reservados**. Puedes leerlo, pero no se concede licencia para usarlo, modificarlo ni desplegarlo sin permiso por escrito. Ver [`LICENSE`](LICENSE).
