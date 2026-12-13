@@ -12,9 +12,12 @@ export default function SiteHeader({ locale, dict }: Props) {
         <Link href={`/${locale}`} className="font-display text-2xl tracking-wide">
           Orvale
         </Link>
-        <div className="flex items-center gap-5 sm:gap-8">
+        <div className="flex items-center gap-4 sm:gap-8">
           <Link href={`/${locale}#developments`} className="text-sm text-muted hover:text-white">
             {dict.nav.developments}
+          </Link>
+          <Link href={`/${locale}/residents`} className="text-sm text-muted hover:text-white">
+            {dict.nav.residents}
           </Link>
           <Link href={`/${locale}/about-this-demo`} className="hidden text-sm text-muted hover:text-white sm:inline">
             {dict.nav.aboutDemo}
