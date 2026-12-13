@@ -30,7 +30,7 @@ export default async function ResidentsLayout({ children, params }: Props) {
         </div>
       </section>
       <PortalProvider>
-        <PortalNav label={r.nav.label} items={items} unreadLabel={r.notices.unreadBadge} />
+        <PortalNav label={r.nav.label} items={items} unreadLabel={r.notices.unreadBadge} pendingLabel={r.packages.pendingBadge} />
         {children}
       </PortalProvider>
     </>
