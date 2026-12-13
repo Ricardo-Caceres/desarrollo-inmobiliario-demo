@@ -38,7 +38,8 @@ test('publicar un aviso, verlo tras recargar y eliminarlo', async ({ page }) => 
   await expect(page.getByRole('status')).toHaveText('Tu aviso fue publicado.')
 
   await page.reload()
-  const card = page.getByRole('button', { name: /^Se vende bicicleta/ })
+  // El nombre del botón empieza por la categoría; aria-expanded lo distingue del botón Eliminar.
+  const card = page.getByRole('button', { name: /Se vende bicicleta/, expanded: false })
   await expect(card).toBeVisible()
 
   await page.getByRole('button', { name: 'Eliminar aviso: Se vende bicicleta' }).click()
