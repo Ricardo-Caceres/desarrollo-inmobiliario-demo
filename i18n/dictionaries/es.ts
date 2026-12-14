@@ -125,11 +125,11 @@ const es = {
   about: {
     metaTitle: 'Sobre esta demo',
     metaDescription:
-      'Caso de estudio: un sitio bilingüe para una desarrolladora inmobiliaria, con planos isométricos, disponibilidad en vivo, calculadora de pagos y captura de leads. Proyecto ficticio de demostración — diseñado y desarrollado por Ricardo Cáceres.',
+      'Caso de estudio: un sitio bilingüe para una desarrolladora inmobiliaria, con planos isométricos, disponibilidad en vivo, calculadora de pagos, captura de leads y un portal de residentes pensado para el celular. Proyecto ficticio de demostración — diseñado y desarrollado por Ricardo Cáceres.',
     eyebrow: 'Caso de estudio',
     title: 'Un sitio hecho para vender en preventa',
     intro:
-      'Orvale es una desarrolladora ficticia. Esta demo muestra lo que puede hacer un sitio moderno para un desarrollo en Tulum o la Ciudad de México, desde la primera impresión hasta un lead calificado.',
+      'Orvale es una desarrolladora ficticia. Esta demo muestra lo que puede hacer un sitio moderno para un desarrollo en Tulum o la Ciudad de México, desde la primera impresión hasta un lead calificado, y después, la vida diaria en el edificio.',
     featuresTitle: 'Qué incluye',
     features: {
       plans: { title: 'Planos en 2D y 3D', body: 'Planos isométricos dibujados a partir de los datos de cada prototipo, con leyenda numerada, y un modelo 3D interactivo.' },
@@ -139,6 +139,21 @@ const es = {
       bilingual: { title: 'Bilingüe y listo para buscadores', body: 'Inglés y español con hreflang, sitemap y datos estructurados.' },
       residents: { title: 'Portal de residentes', body: 'Un portal simulado para propietarios: reservas de áreas comunes, avisos, pagos, reportes de mantenimiento, visitas con QR, paquetería y directorio.' },
       content: { title: 'Contenido listo para un CMS', body: 'Modelo de contenido tipado detrás de un repositorio, listo para conectar a un CMS headless.' },
+    },
+    portal: {
+      eyebrow: 'Después de la entrega',
+      title: 'Una app para quienes viven ahí',
+      body: 'Al entregar el edificio, los propietarios reciben un portal que funciona en cualquier celular: sin tienda de apps ni instalación. Todo lo que un residente debe saber o hacer, en un solo lugar.',
+      highlights: {
+        amenities: 'Reserva la alberca, el club o la sala de proyección en segundos.',
+        notices: 'Avisos de la administración y de los vecinos, con contador de no leídos.',
+        payments: 'Cuotas de mantenimiento, pagos y recibos imprimibles.',
+        visitors: 'Pases de visita con código QR para compartir desde el celular.',
+        services: 'Reportes de mantenimiento, paquetería en recepción y directorio.',
+      },
+      open: 'Abrir el portal de residentes',
+      frameTitle: 'Portal de residentes en un celular',
+      frameNote: 'Vista en vivo: es el portal real. Pruébalo aquí mismo.',
     },
     stackTitle: 'Hecho con',
     stack: 'Next.js (App Router), React, TypeScript, Tailwind CSS, zod y Vitest. Las páginas se generan de antemano, por eso cargan rápido.',

@@ -31,3 +31,11 @@ for (const path of ['/en', '/es/about-this-demo', '/es/residents', '/en/resident
     expect(overflow).toBeLessThanOrEqual(0)
   })
 }
+
+test('«Sobre esta demo» muestra el portal de residentes real dentro de un marco de celular', async ({ page }) => {
+  await page.goto('/es/about-this-demo')
+  const frame = page.frameLocator('iframe[title="Portal de residentes en un celular"]')
+  await page.getByTitle('Portal de residentes en un celular').scrollIntoViewIfNeeded()
+  await expect(frame.getByRole('heading', { level: 1, name: 'Hola, Daniela' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Abrir el portal de residentes' })).toHaveAttribute('href', '/es/residents')
+})

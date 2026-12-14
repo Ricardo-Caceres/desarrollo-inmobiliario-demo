@@ -123,11 +123,11 @@ const en = {
   about: {
     metaTitle: 'About this demo',
     metaDescription:
-      'Case study: a bilingual website for a real estate developer, with isometric floor plans, live availability, a payment calculator and lead capture. Fictional demo project — designed and built by Ricardo Cáceres.',
+      'Case study: a bilingual website for a real estate developer, with isometric floor plans, live availability, a payment calculator, lead capture and a mobile-ready residents’ portal. Fictional demo project — designed and built by Ricardo Cáceres.',
     eyebrow: 'Case study',
     title: 'A website built to sell pre-construction units',
     intro:
-      'Orvale is a fictional developer. This demo shows what a modern website for a development in Tulum or Mexico City can do, from the first impression to a qualified lead.',
+      'Orvale is a fictional developer. This demo shows what a modern website for a development in Tulum or Mexico City can do, from the first impression to a qualified lead, and on to everyday life in the building.',
     featuresTitle: 'What it includes',
     features: {
       plans: { title: 'Floor plans in 2D and 3D', body: 'Isometric plans drawn from each unit type’s data, with a numbered legend, plus an interactive 3D model.' },
@@ -137,6 +137,21 @@ const en = {
       bilingual: { title: 'Bilingual and search-ready', body: 'English and Spanish with hreflang, sitemap and structured data.' },
       residents: { title: 'Residents portal', body: 'A simulated owners’ portal: amenity bookings, notices, payments, maintenance reports, visitor passes with QR, package tracking and a directory.' },
       content: { title: 'Content ready for a CMS', body: 'A typed content model behind a repository, ready to connect to a headless CMS.' },
+    },
+    portal: {
+      eyebrow: 'After delivery',
+      title: 'An app for the people who live there',
+      body: 'When the building is delivered, owners get a portal that works on any phone: no app store, no install. Everything a resident needs to know or do, in one place.',
+      highlights: {
+        amenities: 'Book the pool, the club or the screening room in seconds.',
+        notices: 'Notices from management and neighbors, with unread counts.',
+        payments: 'Maintenance fees, payments and printable receipts.',
+        visitors: 'Visitor passes with a QR code to share from the phone.',
+        services: 'Maintenance requests, packages at the front desk and a directory.',
+      },
+      open: 'Open the residents’ portal',
+      frameTitle: 'Residents’ portal shown on a phone',
+      frameNote: 'Live preview: it is the real portal. Try it right here.',
     },
     stackTitle: 'Built with',
     stack: 'Next.js (App Router), React, TypeScript, Tailwind CSS, zod and Vitest. Pages are generated ahead of time, so they load fast.',
