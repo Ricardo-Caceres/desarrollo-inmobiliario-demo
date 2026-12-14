@@ -151,7 +151,11 @@ const en = {
       },
       open: 'Open the residents’ portal',
       frameTitle: 'Residents’ portal shown on a phone',
-      frameNote: 'Live preview: it is the real portal. Try it right here.',
+      frameNote: 'Live preview: it is the real portal. Hover or tap the phone to use it.',
+      notifications: {
+        booking: { title: 'Booking confirmed', body: 'Sky garden · 17:00–20:00' },
+        package: { title: 'Package at the front desk', body: 'Pick it up at the lockers' },
+      },
     },
     stackTitle: 'Built with',
     stack: 'Next.js (App Router), React, TypeScript, Tailwind CSS, zod and Vitest. Pages are generated ahead of time, so they load fast.',
@@ -172,6 +176,7 @@ const en = {
       loading: 'Loading your portal…',
     },
     nav: { label: 'Residents portal', home: 'Home', amenities: 'Amenities', notices: 'Notices', payments: 'Payments', services: 'Reports', visitors: 'Visitors', packages: 'Packages', directory: 'Directory' },
+    tabs: { home: 'Home', amenities: 'Book', notices: 'Notices', payments: 'Pay', more: 'More', moreTitle: 'More services', close: 'Close' },
     home: {
       metaTitle: 'Residents portal',
       metaDescription:

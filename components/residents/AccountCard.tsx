@@ -20,14 +20,15 @@ export default function AccountCard({ locale, dict }: Props) {
     <div className="border border-line bg-surface p-6 md:p-8">
       <p className="text-xs uppercase tracking-[0.25em] text-accent">{dict.home.accountTitle}</p>
       {ready ? (
-        <dl className="mt-3 grid grid-cols-2 gap-4">
+        <dl className="mt-3 grid gap-4 sm:grid-cols-2">
           <div>
             <dt className="text-xs uppercase tracking-[0.15em] text-muted">{s.balance}</dt>
-            <dd className="mt-1 font-display text-3xl">{formatCents(summary.balance, locale)}</dd>
+            <dd className="mt-1 font-display text-3xl break-words">{formatCents(summary.balance, locale)}</dd>
           </div>
-          <div className={hasOverdue ? 'border-l-2 border-red-400 pl-3' : ''}>
+          {/* Apilados en pantallas angostas: los montos en MXN no caben lado a lado a 375 px. */}
+          <div className={hasOverdue ? 'border-t-2 border-red-400 pt-3 sm:border-t-0 sm:border-l-2 sm:pt-0 sm:pl-3' : ''}>
             <dt className="text-xs uppercase tracking-[0.15em] text-muted">{s.overdue}</dt>
-            <dd className={`mt-1 font-display text-3xl ${hasOverdue ? 'text-red-400' : ''}`}>{formatCents(summary.overdue, locale)}</dd>
+            <dd className={`mt-1 font-display text-3xl break-words ${hasOverdue ? 'text-red-400' : ''}`}>{formatCents(summary.overdue, locale)}</dd>
           </div>
         </dl>
       ) : (

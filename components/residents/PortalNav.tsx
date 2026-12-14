@@ -12,6 +12,11 @@ export type PortalNavItem = { id: string; label: string; href: string }
 type Props = { label: string; items: PortalNavItem[]; unreadLabel: string; pendingLabel?: string }
 
 // El primer elemento (inicio) solo está activo en su ruta exacta; el resto, también en subrutas.
+export function isActiveItem(item: PortalNavItem, index: number, pathname: string): boolean {
+  return index === 0 ? pathname === item.href : pathname === item.href || pathname.startsWith(`${item.href}/`)
+}
+
+/** Navegación del portal en pantallas medianas y grandes; en móvil la sustituye PortalTabBar. */
 export default function PortalNav({ label, items, unreadLabel, pendingLabel }: Props) {
   const pathname = usePathname()
   const { unread } = useNotices()
@@ -21,11 +26,10 @@ export default function PortalNav({ label, items, unreadLabel, pendingLabel }: P
   useEffect(() => {
     activeRef.current?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
   }, [pathname])
-  const isActive = (item: PortalNavItem, index: number) =>
-    index === 0 ? pathname === item.href : pathname === item.href || pathname.startsWith(`${item.href}/`)
+  const isActive = (item: PortalNavItem, index: number) => isActiveItem(item, index, pathname)
 
   return (
-    <nav aria-label={label} className="border-b border-line print:hidden">
+    <nav aria-label={label} className="hidden border-b border-line md:block print:hidden">
       <ul className="mx-auto flex max-w-6xl gap-6 overflow-x-auto px-6 [scrollbar-width:thin]">
         {items.map((item, index) => {
           const active = isActive(item, index)
@@ -49,13 +53,13 @@ export default function PortalNav({ label, items, unreadLabel, pendingLabel }: P
   )
 }
 
-function Badge({ count, label }: { count: number; label: string }) {
+export function Badge({ count, label, compact = false }: { count: number; label: string; compact?: boolean }) {
   if (count <= 0) return null
   return (
     <span
       role="img"
       aria-label={fill(label, { n: count })}
-      className="ml-2 inline-block min-w-5 bg-accent-strong px-1.5 text-center text-xs font-medium text-black"
+      className={`inline-block bg-accent-strong text-center font-medium text-black ${compact ? 'min-w-4 rounded-full px-1 text-[0.6rem] leading-4' : 'ml-2 min-w-5 px-1.5 text-xs'}`}
     >
       {count}
     </span>
