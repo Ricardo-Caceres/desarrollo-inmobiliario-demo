@@ -16,6 +16,13 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/* En móvil el portal tiene una barra de pestañas fija abajo: lo que se desplaza a la vista no queda detrás. */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 6rem;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -25,6 +32,20 @@ html {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+/* Modo incrustado (página dentro del marco de celular): sin banner, menú, footer ni barras de scroll. */
+html[data-embedded] [data-site-chrome] {
+  display: none;
+}
+
+html[data-embedded],
+html[data-embedded] * {
+  scrollbar-width: none;
+}
+
+html[data-embedded] ::-webkit-scrollbar {
+  display: none;
 }
 
 /* En @layer base para que las utilidades de Tailwind (también en layers) puedan ganarles:

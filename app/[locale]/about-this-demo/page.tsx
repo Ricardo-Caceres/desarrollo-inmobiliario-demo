@@ -80,8 +80,12 @@ export default async function AboutThisDemoPage({ params }: Props) {
             </Link>
           </div>
           <figure className="min-w-0">
-            <PhoneFrame src={`/${locale}/residents`} title={a.portal.frameTitle} />
-            <figcaption className="mt-4 text-center text-xs text-muted">{a.portal.frameNote}</figcaption>
+            <PhoneFrame
+              src={`/${locale}/residents`}
+              title={a.portal.frameTitle}
+              notifications={[a.portal.notifications.booking, a.portal.notifications.package]}
+            />
+            <figcaption className="mt-10 text-center text-xs text-muted">{a.portal.frameNote}</figcaption>
           </figure>
         </div>
       </section>

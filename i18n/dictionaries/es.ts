@@ -153,7 +153,11 @@ const es = {
       },
       open: 'Abrir el portal de residentes',
       frameTitle: 'Portal de residentes en un celular',
-      frameNote: 'Vista en vivo: es el portal real. Pruébalo aquí mismo.',
+      frameNote: 'Vista en vivo: es el portal real. Pasa el cursor o toca el teléfono para usarlo.',
+      notifications: {
+        booking: { title: 'Reserva confirmada', body: 'Jardín en las alturas · 17:00–20:00' },
+        package: { title: 'Paquete en recepción', body: 'Recógelo en los lockers' },
+      },
     },
     stackTitle: 'Hecho con',
     stack: 'Next.js (App Router), React, TypeScript, Tailwind CSS, zod y Vitest. Las páginas se generan de antemano, por eso cargan rápido.',
@@ -174,6 +178,7 @@ const es = {
       loading: 'Cargando tu portal…',
     },
     nav: { label: 'Portal de residentes', home: 'Inicio', amenities: 'Áreas comunes', notices: 'Avisos', payments: 'Pagos', services: 'Reportes', visitors: 'Visitas', packages: 'Paquetería', directory: 'Directorio' },
+    tabs: { home: 'Inicio', amenities: 'Reservar', notices: 'Avisos', payments: 'Pagos', more: 'Más', moreTitle: 'Más servicios', close: 'Cerrar' },
     home: {
       metaTitle: 'Portal de residentes',
       metaDescription:

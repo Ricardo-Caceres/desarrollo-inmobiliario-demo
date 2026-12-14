@@ -18,6 +18,10 @@ const display = Cormorant_Garamond({
 })
 const sans = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'optional' })
 
+// Dentro de un iframe (el marco de celular de «Sobre esta demo») la página se muestra como app:
+// se marca antes de pintar para que el banner, el menú y el footer no lleguen a verse.
+const EMBED_SCRIPT = "try{if(window.self!==window.top)document.documentElement.dataset.embedded=''}catch(e){document.documentElement.dataset.embedded=''}"
+
 export const dynamicParams = false
 
 export function generateStaticParams() {
@@ -51,8 +55,10 @@ export default async function RootLayout({ children, params }: Props) {
   const dict = getDictionary(locale)
 
   return (
-    <html lang={locale} className={`${display.variable} ${sans.variable}`}>
+    // suppressHydrationWarning: EMBED_SCRIPT añade data-embedded a <html> antes de hidratar.
+    <html lang={locale} className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col bg-black font-sans text-white">
+        <script dangerouslySetInnerHTML={{ __html: EMBED_SCRIPT }} />
         <DemoBanner locale={locale} dict={dict.demoBanner} />
         <SiteHeader locale={locale} dict={dict} />
         <main className="flex-1">{children}</main>
